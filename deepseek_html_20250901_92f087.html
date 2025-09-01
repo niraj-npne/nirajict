@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Niraj ICT - Professional Trader & Educator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #e30a17; /* Nepalese red */
+            --secondary: #003893; /* Nepalese blue */
+            --accent: #ffce00; /* Nepalese gold */
+            --light: #f8f9fa;
+            --dark: #1e293b;
+            --gray: #64748b;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo-subtitle {
+            font-size: 0.7rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 150px 0 80px;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://t3.ftcdn.net/jpg/04/12/20/88/360_F_412208819_p2xdpYNdB6CeUQeYMI6c1V2D8Y94f5sK.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background: var(--accent);
+            color: var(--dark);
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-outline:hover {
+            background: white;
+            color: var(--dark);
+        }
+        
+        /* Section Styles */
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            display: inline-block;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+        
+        /* Books Section */
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .book-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .book-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .book-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .book-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .book-card:hover .book-image img {
+            transform: scale(1.1);
+        }
+        
+        .book-content {
+            padding: 20px;
+        }
+        
+        .book-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .book-content p {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+        
+        .book-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        /* Reports Section */
+        .reports-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .report-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .report-header {
+            background: var(--secondary);
+            color: white;
+            padding: 15px 20px;
+        }
+        
+        .report-body {
+            padding: 20px;
+        }
+        
+        .report-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .stat {
+            text-align: center;
+            padding: 10px;
+            background: #f1f5f9;
+            border-radius: 5px;
+        }
+        
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        /* About Section */
+        .about {
+            background: linear-gradient(135deg, #f6f9ff 0%, #e9f2ff 100%);
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+        
+        .about-text p {
+            margin-bottom: 15px;
+            color: var(--gray);
+        }
+        
+        /* YouTube Section */
+        .youtube {
+            text-align: center;
+        }
+        
+        .video-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .video-container iframe {
+            width: 100%;
+            height: 450px;
+            border: none;
+        }
+        
+        .subscribe {
+            margin-top: 30px;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #cbd5e1;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .modal-header {
+            margin-bottom: 20px;
+        }
+        
+        .modal-header h3 {
+            font-size: 1.8rem;
+            color: var(--dark);
+        }
+        
+        .modal-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 20px 0;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            color: var(--gray);
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+        
+        /* Nepalese Elements */
+        .nepali-pattern {
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path fill="%23e30a17" opacity="0.1" d="M50 0c13.8 0 25 11.2 25 25s-11.2 25-25 25S25 38.8 25 25 36.2 0 50 0zm0 10c-8.3 0-15 6.7-15 15s6.7 15 15 15 15-6.7 15-15-6.7-15-15-15z"/></svg>');
+            background-size: 200px;
+        }
+        
+        .nepal-flag {
+            display: inline-block;
+            width: 20px;
+            height: 14px;
+            background: linear-gradient(to bottom, #e30a17 0%, #e30a17 50%, #003893 50%, #003893 100%);
+            border: 1px solid #ccc;
+            margin-right: 5px;
+            position: relative;
+        }
+        
+        .nepal-flag:after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 0;
+            height: 0;
+            border-top: 5px solid transparent;
+            border-bottom: 5px solid transparent;
+            border-left: 8px solid white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <div class="logo-text">
+                    <span>Niraj ICT</span>
+                    <span class="logo-subtitle">Professional Trader</span>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#books">E-Books</a></li>
+                <li><a href="#reports">Performance</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#youtube">YouTube</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Master Trading with Niraj ICT</h1>
+                <p>Professional Prop Firm Trader from Nepal sharing proven strategies, mental frameworks, and performance insights to help you succeed in the markets.</p>
+                <div class="hero-buttons">
+                    <a href="#books" class="btn">Explore E-Books</a>
+                    <a href="#youtube" class="btn btn-outline">Watch Videos</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Books Section -->
+    <section class="section" id="books">
+        <div class="container">
+            <div class="section-title">
+                <h2>Premium <span>E-Books</span></h2>
+            </div>
+            <div class="books-grid">
+                <div class="book-card">
+                    <div class="book-image">
+                        <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Managing Trading Anxiety">
+                    </div>
+                    <div class="book-content">
+                        <h3>Managing Trading Anxiety</h3>
+                        <p>A Professional Guide to Maintaining Emotional Balance in Trading</p>
+                        <div class="book-price">$4.99</div>
+                        <a href="#" class="btn purchase-btn" data-book="Managing Trading Anxiety" data-price="4.99">Purchase Now</a>
+                    </div>
+                </div>
+                <div class="book-card">
+                    <div class="book-image">
+                        <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Psychology of Perception">
+                    </div>
+                    <div class="book-content">
+                        <h3>Psychology of Perception</h3>
+                        <p>Mastering The Mental Game of Trading</p>
+                        <div class="book-price">$14.99</div>
+                        <a href="#" class="btn purchase-btn" data-book="Psychology of Perception" data-price="14.99">Purchase Now</a>
+                    </div>
+                </div>
+                <div class="book-card">
+                    <div class="book-image">
+                        <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Trading Bundle">
+                    </div>
+                    <div class="book-content">
+                        <h3>Complete Trading Bundle</h3>
+                        <p>Both eBooks + Exclusive Bonus Content</p>
+                        <div class="book-price">$19.99</div>
+                        <a href="#" class="btn purchase-btn" data-book="Complete Trading Bundle" data-price="19.99">Purchase Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reports Section -->
+    <section class="section nepali-pattern" id="reports">
+        <div class="container">
+            <div class="section-title">
+                <h2>Performance <span>Reports</span></h2>
+            </div>
+            <div class="reports-grid">
+                <div class="report-card">
+                    <div class="report-header">
+                        <h3>May 2025 Report</h3>
+                    </div>
+                    <div class="report-body">
+                        <div class="report-stats">
+                            <div class="stat">
+                                <div class="stat-value">-2.99%</div>
+                                <div class="stat-label">Net Result</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">-4.69%</div>
+                                <div class="stat-label">Max Drawdown</div>
+                            </div>
+                        </div>
+                        <p>Detailed analysis of trading performance with key lessons learned from both wins and losses.</p>
+                        <div class="book-price">$9.99</div>
+                        <a href="#" class="btn purchase-btn" data-book="May 2025 Report" data-price="9.99">Purchase Report</a>
+                    </div>
+                </div>
+                <div class="report-card">
+                    <div class="report-header">
+                        <h3>July 2025 Report</h3>
+                    </div>
+                    <div class="report-body">
+                        <div class="report-stats">
+                            <div class="stat">
+                                <div class="stat-value">+1.83%</div>
+                                <div class="stat-label">Net Result</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">66.67%</div>
+                                <div class="stat-label">Win Rate</div>
+                            </div>
+                        </div>
+                        <p>Analysis of recovery and consistency with a 7-day winning streak despite early challenges.</p>
+                        <div class="book-price">$9.99</div>
+                        <a href="#" class="btn purchase-btn" data-book="July 2025 Report" data-price="9.99">Purchase Report</a>
+                    </div>
+                </div>
+                <div class="report-card">
+                    <div class="report-header">
+                        <h3>August 2025 Report</h3>
+                    </div>
+                    <div class="report-body">
+                        <div class="report-stats">
+                            <div class="stat">
+                                <div class="stat-value">+2.55%</div>
+                                <div class="stat-label">Net Result</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">57.7%</div>
+                                <div class="stat-label">Win Rate</div>
+                            </div>
+                        </div>
+                        <p>Strong comeback after rule violations, demonstrating the importance of discipline and risk management.</p>
+                        <div class="book-price">$9.99</div>
+                        <a href="#" class="btn purchase-btn" data-book="August 2025 Report" data-price="9.99">Purchase Report</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About <span>Me</span></h2>
+            </div>
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="https://pbs.twimg.com/media/GzvNiNZaUAAqMMY?format=jpg&name=small" alt="Niraj ICT">
+                </div>
+                <div class="about-text">
+                    <h2>Niraj ICT - Professional Trader from Nepal</h2>
+                    <p>I am a professional prop firm trader based in Nepal, specializing in ICT (Inner Circle Trader) methodologies and price action trading.</p>
+                    <p>With years of experience in the financial markets, I've developed a unique approach that combines technical analysis with psychological mastery to achieve consistent results.</p>
+                    <p>My mission is to help aspiring traders develop the skills, mindset, and discipline needed to succeed in the challenging world of trading.</p>
+                    <p>Through my eBooks, YouTube channel, and performance reports, I share transparent insights into my trading journey—both the successes and the learning experiences.</p>
+                    <a href="#contact" class="btn">Get In Touch</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- YouTube Section -->
+    <section class="section youtube" id="youtube">
+        <div class="container">
+            <div class="section-title">
+                <h2>YouTube <span>Content</span></h2>
+            </div>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/@Nirajictrader" title="Niraj ICT YouTube Videos" allowfullscreen></iframe>
+            </div>
+            <div class="subscribe">
+                <a href="https://www.youtube.com/@Nirajictrader" class="btn" target="_blank">Subscribe to My Channel</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact <span>Me</span></h2>
+            </div>
+            <div class="contact-form">
+                <form>
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Your Email</label>
+                        <input type="email" id="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
+                        <textarea id="message" placeholder="How can I help you?" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Niraj ICT</h3>
+                    <p>Professional Prop Firm Trader from Nepal sharing trading knowledge and insights.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#books">E-Books</a></li>
+                        <li><a href="#reports">Performance</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#youtube">YouTube</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Connect With Me</h3>
+                    <div class="social-links">
+                       <a href="https://www.facebook.com/niraj.npne/" class="facebook" target="_blank">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://x.com/niraj_npne" class="twitter" target="_blank">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="https://www.instagram.com/niraj_npnee/" class="instagram" target="_blank">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                     <a href="https://www.youtube.com/@Nirajictrader" class="youtube" target="_blank">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Niraj ICT. All rights reserved. <span class="nepal-flag"></span> Proudly Nepalese</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Purchase Modal -->
+    <div class="modal" id="purchaseModal">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <div class="modal-header">
+                <h3>Purchase <span id="modalBookTitle">E-Book</span></h3>
+            </div>
+            <p>You are purchasing:</p>
+            <h4 id="modalItemName">Managing Trading Anxiety</h4>
+            <div class="modal-price">$<span id="modalPrice">29.99</span></div>
+            <form>
+                <div class="form-group">
+                    <label for="email">Your Email</label>
+                    <input type="email" id="purchaseEmail" placeholder="Enter your email" required>
+                </div>
+                <button type="submit" class="btn">Proceed to Payment</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Purchase Modal Functionality
+        const purchaseButtons = document.querySelectorAll('.purchase-btn');
+        const modal = document.getElementById('purchaseModal');
+        const closeModal = document.querySelector('.close-modal');
+        const modalBookTitle = document.getElementById('modalBookTitle');
+        const modalItemName = document.getElementById('modalItemName');
+        const modalPrice = document.getElementById('modalPrice');
+        
+        purchaseButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const bookName = this.getAttribute('data-book');
+                const price = this.getAttribute('data-price');
+                
+                modalBookTitle.textContent = bookName;
+                modalItemName.textContent = bookName;
+                modalPrice.textContent = price;
+                
+                modal.style.display = 'flex';
+            });
+        });
+        
+        closeModal.addEventListener('click', function() {
+            modal.style.display = 'none';
+        });
+        
+        window.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Sticky header
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.background = 'linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%)';
+                header.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.background = 'linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%)';
+                header.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
